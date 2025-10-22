@@ -1,0 +1,150 @@
+.imageDisplayContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.imagesWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  width: 100%;
+  transition: all 0.5s ease-in-out;
+}
+
+.imageContainer {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  background-color: #1f1f1f;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.5s ease-in-out;
+}
+
+.previewImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.imageContainer.loading .previewImage {
+  filter: grayscale(100%);
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sideBySide .imageContainer {
+  width: 48%;
+}
+
+.processedContainer {
+  animation: slideIn 0.5s ease-in-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.downloadBtn {
+  position: absolute;
+  bottom: 20px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.imageContainer:hover .downloadBtn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.downloadBtn:hover {
+  background-color: #218838;
+}
+
+.error {
+  color: #dc3545;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+@keyframes slideInFromTop {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .sideBySide .imageContainer {
+    width: 45%;
+  }
+
+  .imageContainer {
+    width: 450px;
+    height: 450px;
+  }
+}
+
+@media (max-width: 768px) {
+  .imagesWrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .imagesWrapper.sideBySide {
+    flex-direction: column-reverse;
+  }
+
+  .sideBySide .imageContainer,
+  .imageContainer {
+    width: 90%;
+    height: auto;
+  }
+
+  .sideBySide .processedContainer {
+    animation: slideInFromTop 0.3s ease-out;
+  }
+
+  .downloadBtn {
+    opacity: 1;
+    transform: none;
+    position: relative;
+    bottom: auto;
+    margin-top: 1rem;
+  }
+}
